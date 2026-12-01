@@ -40,5 +40,14 @@
 
 ## Phase 5: Git コミット・GitHub Pages 反映・本番確認
 - [x] 変更ファイル（`SPEC.md`, `PLAN.md`, `index.html`, `style.css`, `app.js`, テストコード、`.gitignore` 等）をステージング・コミット
-- [ ] `origin/main` へプッシュ
-- [ ] GitHub Pages ビルド完了を確認し、`https://david-daisuke.github.io/todo-app/` に対して動作確認（必要に応じて Playwright で本番 URL 確認）
+- [x] `origin/main` へプッシュ
+- [x] GitHub Pages ビルド完了を確認し、`https://david-daisuke.github.io/todo-app/` に対して動作確認（必要に応じて Playwright で本番 URL 確認）
+
+## Phase 6: CI/CD（GitHub Actions E2E 自動実行）
+- [x] Node.js 標準モジュールによるクロスプラットフォーム静的サーバー `scripts/serve.mjs` の作成
+- [x] `playwright.config.mjs`（`webServer` に `node scripts/serve.mjs`、HTML レポーター・ヘッドレス実行設定）と `package.json`（`test` / `serve` スクリプト）の更新
+- [x] `.github/workflows/e2e.yml` の作成（`ubuntu-latest`、`push` / `pull_request` トリガー、失敗時 `playwright-report` アップロード）
+- [x] `SPEC.md` と `PLAN.md` への CI/CD 仕様の追記
+- [x] ローカル環境での `npm test` 実行および `playwright-report/` 生成確認
+- [ ] CI 設定を `main` へプッシュし、GitHub Actions 上での自動実行成功を確認
+

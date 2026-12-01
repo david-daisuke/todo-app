@@ -5,9 +5,14 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
-  reporter: "list",
+  workers: process.env.CI ? 1 : undefined,
+  reporter: [
+    ["list"],
+    ["html", { open: "never" }],
+  ],
   use: {
     baseURL: "http://127.0.0.1:4173",
+    headless: true,
     trace: "on-first-retry",
   },
   projects: [
@@ -17,7 +22,7 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: "python -m http.server 4173 --bind 127.0.0.1",
+    command: "node scripts/serve.mjs",
     url: "http://127.0.0.1:4173",
     reuseExistingServer: !process.env.CI,
   },

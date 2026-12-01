@@ -129,3 +129,18 @@ Context7 で参照した Playwright 最新ベストプラクティスに基づ�
 ## 6. 非機能要件・制約
 - フロントエンド本体（`index.html`, `style.css`, `app.js`）は外部 CDN やビルドステップに依存せず、GitHub Pages 上で静的配信のみでそのまま動作すること。
 - Playwright およびテスト用設定ファイルは開発・検証用であり、GitHub Pages 配信物（`index.html`, `style.css`, `app.js`）の実行に影響を与えないこと（`node_modules/` 等は `.gitignore` に登録する）。
+
+---
+
+## 7. CI/CD 要件（GitHub Actions）
+- **ワークフロー定義**: `.github/workflows/e2e.yml`
+- **実行環境**: `ubuntu-latest`（Node.js LTS）
+- **トリガー**: `main` ブランチへの `push` および `main` ブランチを対象とした `pull_request`
+- **ローカル HTTP サーバー自動起動**:
+  - `scripts/serve.mjs`（Node.js 標準モジュールのみで動作する静的 HTTP サーバー）を用意し、`playwright.config.mjs` の `webServer` 設定から `node scripts/serve.mjs`（`http://127.0.0.1:4173`）を自動起動する。
+  - `package.json` の `test` スクリプト（`npm test`）で `playwright test` をヘッドレス（`headless: true`）実行できるようにする。
+- **ブラウザ準備**: `npx playwright install --with-deps chromium` で依存ライブラリごと Chromium をセットアップする。
+- **レポート・アーティファクト**:
+  - `playwright.config.mjs` で `list` および `html`（`open: "never"`）レポーターを有効化し、`playwright-report/` を生成する。
+  - テスト失敗時（`if: ${{ failure() }}`）には `actions/upload-artifact` を用いて `playwright-report/` をアーティファクト名 `playwright-report` としてアップロードする（保持期間 30 日）。
+

@@ -4,9 +4,11 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "serve": "node scripts/serve.mjs",
+    "test": "playwright test",
     "test:e2e": "playwright test"
   },
   "devDependencies": {
-    "@playwright/test": "^1.65.1"
+    "@playwright/test": "^1.59.0"
   }
 }
