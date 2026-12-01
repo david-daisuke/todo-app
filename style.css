@@ -11,6 +11,15 @@
   --danger: #dc2626;
   --danger-soft: #fef2f2;
   --success: #16a34a;
+  --priority-high-bg: #fee2e2;
+  --priority-high-text: #b91c1c;
+  --priority-high-border: #fecaca;
+  --priority-medium-bg: #fef3c7;
+  --priority-medium-text: #b45309;
+  --priority-medium-border: #fde68a;
+  --priority-low-bg: #e0f2fe;
+  --priority-low-text: #0369a1;
+  --priority-low-border: #bae6fd;
   --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
   --radius: 14px;
 }
@@ -46,7 +55,7 @@ body {
 
 .app {
   width: 100%;
-  max-width: 580px;
+  max-width: 620px;
   margin: 0 auto;
   padding: 48px 16px 64px;
 }
@@ -80,10 +89,36 @@ body {
 
 .todo-form {
   display: flex;
-  gap: 10px;
+  flex-direction: column;
+  gap: 12px;
   padding: 18px;
   border-bottom: 1px solid var(--border);
   background: var(--surface);
+}
+
+.form-main-row {
+  display: flex;
+  gap: 10px;
+}
+
+.form-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.field-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.field-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
 }
 
 .todo-input {
@@ -100,7 +135,40 @@ body {
   transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
 }
 
-.todo-input:focus {
+.meta-input {
+  height: 38px;
+  padding: 0 10px;
+  font-size: 0.9rem;
+  font-family: inherit;
+  color: var(--text);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.search-bar {
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.search-input {
+  width: 100%;
+  height: 40px;
+  padding: 0 14px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: var(--text);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.todo-input:focus,
+.meta-input:focus,
+.search-input:focus {
   outline: none;
   background: var(--surface);
   border-color: var(--primary);
@@ -195,7 +263,7 @@ body {
 
 .todo-item {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 12px;
   padding: 14px 18px;
   border-bottom: 1px solid var(--border);
@@ -215,7 +283,7 @@ body {
   -webkit-appearance: none;
   width: 22px;
   height: 22px;
-  margin: 0;
+  margin: 2px 0 0;
   flex-shrink: 0;
   border: 2px solid #cbd5e1;
   border-radius: 6px;
@@ -244,9 +312,15 @@ body {
   transform: rotate(45deg) translate(-1px, -1px);
 }
 
-.todo-label {
+.todo-content {
   flex: 1;
   min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.todo-label {
   word-break: break-word;
   cursor: pointer;
   font-size: 0.98rem;
@@ -256,6 +330,66 @@ body {
 .todo-item.is-completed .todo-label {
   color: var(--text-muted);
   text-decoration: line-through;
+}
+
+.todo-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.priority-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.4;
+  border-radius: 999px;
+  border: 1px solid transparent;
+}
+
+.priority-badge--high {
+  background: var(--priority-high-bg);
+  color: var(--priority-high-text);
+  border-color: var(--priority-high-border);
+}
+
+.priority-badge--medium {
+  background: var(--priority-medium-bg);
+  color: var(--priority-medium-text);
+  border-color: var(--priority-medium-border);
+}
+
+.priority-badge--low {
+  background: var(--priority-low-bg);
+  color: var(--priority-low-text);
+  border-color: var(--priority-low-border);
+}
+
+.due-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 1px 7px;
+}
+
+.due-date.is-overdue {
+  color: var(--danger);
+  background: var(--danger-soft);
+  border-color: #fecaca;
+  font-weight: 600;
+}
+
+.todo-item.is-completed .priority-badge,
+.todo-item.is-completed .due-date {
+  opacity: 0.7;
 }
 
 .delete-btn {
@@ -325,11 +459,36 @@ body {
 
   .todo-form {
     padding: 14px;
+    gap: 10px;
+  }
+
+  .form-main-row {
     gap: 8px;
+  }
+
+  .form-meta-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .field-group {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+  }
+
+  .meta-input {
+    width: 100%;
+    min-width: 0;
   }
 
   .add-btn {
     padding: 0 16px;
+  }
+
+  .search-bar {
+    padding: 10px 14px;
   }
 
   .toolbar {
