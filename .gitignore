@@ -1,4 +1,9 @@
+# EN: Exclude installed npm packages (huge folder; CI/developers restore it via package-lock.json).
+# JA: npm でインストールされる巨大フォルダを除外します（他の環境では package-lock.json から復元します）。
 node_modules/
+
+# EN: Exclude Playwright temporary test artifacts, HTML reports, and local browser cache.
+# JA: Playwright のテスト実行時に自動生成される一時ファイル・HTML レポート・キャッシュを Git 管理対象から外します。
 test-results/
 playwright-report/
 blob-report/

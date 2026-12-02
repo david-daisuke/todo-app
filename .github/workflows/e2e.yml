@@ -1,5 +1,9 @@
+# EN: Workflow name displayed in the GitHub Actions tab.
+# JA: GitHub の Actions タブに表示されるワークフロー名です。
 name: Playwright E2E Tests
 
+# EN: Trigger conditions: run automatically on pushes to "main" and pull requests targeting "main".
+# JA: 自動実行の条件（トリガー）：main ブランチへの push と、main 向けの pull_request 時に実行します。
 on:
   push:
     branches:
@@ -9,27 +13,41 @@ on:
       - main
 
 jobs:
+  # EN: Job identifier "e2e" running on a clean Ubuntu Linux virtual machine.
+  # JA: 毎回クリーンな Ubuntu Linux 仮想マシン上で実行される「e2e」ジョブを定義します。
   e2e:
     runs-on: ubuntu-latest
     steps:
+      # EN: Download the repository source code onto the GitHub Actions runner.
+      # JA: リポジトリのソースコードを GitHub Actions の実行マシンへ取得（チェックアウト）します。
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      # EN: Install Node.js LTS and cache npm packages to speed up subsequent runs.
+      # JA: Node.js（LTS 版）を導入し、npm のキャッシュを有効にして次回以降の実行を高速化します。
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: lts/*
           cache: npm
 
+      # EN: Clean-install exact dependency versions from package-lock.json (faster and reproducible for CI).
+      # JA: package-lock.json に基づいて依存パッケージを厳密・クリーンにインストールします（CI 向けの推奨コマンド）。
       - name: Install dependencies
         run: npm ci
 
+      # EN: Download Playwright's Chromium binary and the Linux OS libraries it requires (--with-deps).
+      # JA: Playwright 用の Chromium と、Ubuntu 上での動作に必要な OS ライブラリ一式（--with-deps）を導入します。
       - name: Install Playwright Chromium browser
         run: npx playwright install --with-deps chromium
 
+      # EN: Run package.json's "test" script (starts scripts/serve.mjs and runs headless E2E tests).
+      # JA: package.json の test スクリプトを実行します（ローカルサーバー自動起動＋ヘッドレス E2E テスト）。
       - name: Run Playwright E2E tests
         run: npm test
 
+      # EN: Upload playwright-report/ as a downloadable artifact only when a previous step fails.
+      # JA: テストが失敗したときだけ（failure()）、HTML レポート（playwright-report/）を成果物として保存します。
       - name: Upload Playwright HTML report on failure
         if: ${{ failure() }}
         uses: actions/upload-artifact@v4

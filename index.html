@@ -1,22 +1,46 @@
+<!-- EN: Declare HTML5 document type so browsers render in standard mode. -->
+<!-- JA: HTML5 文書であることを宣言し、ブラウザが標準モードで正しく表示できるようにします。 -->
 <!DOCTYPE html>
+<!-- EN: Root HTML element with language="ja" for Japanese accessibility and screen readers. -->
+<!-- JA: ページ全体のルート要素。lang="ja" により日本語ページであることを検索エンジンや音声読み上げに伝えます。 -->
 <html lang="ja">
 <head>
+  <!-- EN: Use UTF-8 character encoding so Japanese text and symbols display without garbling. -->
+  <!-- JA: 文字化けを防ぐため、日本語や記号を正しく扱える UTF-8 文字コードを指定します。 -->
   <meta charset="UTF-8">
+  <!-- EN: Configure responsive viewport so mobile screens match device width instead of zooming out. -->
+  <!-- JA: スマホなどの画面幅に合わせて表示するためのレスポンシブ設定です。 -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- EN: Page title shown in the browser tab. -->
+  <!-- JA: ブラウザのタブに表示されるページタイトルです。 -->
   <title>To Do アプリ</title>
+  <!-- EN: Load external stylesheet for layout, colors, and responsive design. -->
+  <!-- JA: レイアウトや配色、レスポンシブデザインを定義した外部 CSS ファイルを読み込みます。 -->
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- EN: <main> represents the primary content area of the page. -->
+  <!-- JA: <main> はページ内で最も重要なメインコンテンツ領域を表します。 -->
   <main class="app">
+    <!-- EN: Top header displaying the app title and subtitle. -->
+    <!-- JA: アプリのタイトルとサブタイトルを表示するヘッダー部分です。 -->
     <header class="app-header">
       <h1>To Do</h1>
       <p class="subtitle">日々のタスクをシンプルに管理</p>
     </header>
 
+    <!-- EN: Main card container grouping input, search, filters, and task list. -->
+    <!-- JA: 入力フォーム・検索・フィルター・一覧をひとまとめにするカード領域です。 -->
     <section class="card" aria-label="タスク管理">
+      <!-- EN: Form for adding a new task. "novalidate" disables browser popups so JS handles validation cleanly. -->
+      <!-- JA: 新しいタスクを追加するフォーム。novalidate でブラウザ標準の吹き出し警告を抑止し、JS 側で制御します。 -->
       <form id="todo-form" class="todo-form" novalidate>
         <div class="form-main-row">
+          <!-- EN: Visually hidden label keeps the input accessible for screen readers without cluttering the UI. -->
+          <!-- JA: 画面上は非表示ですが、スクリーンリーダー向けにラベルを紐づけてアクセシビリティを保ちます。 -->
           <label for="todo-input" class="visually-hidden">新しいタスク</label>
+          <!-- EN: Text input for the task title. "autocomplete=off" hides browser history suggestions. -->
+          <!-- JA: タスク名を入力する欄。autocomplete="off" で過去の入力履歴ポップアップを出さないようにします。 -->
           <input
             id="todo-input"
             class="todo-input"
@@ -26,12 +50,20 @@
             maxlength="200"
             required
           >
+          <!-- EN: Submit button that triggers the form's "submit" event on click or Enter key. -->
+          <!-- JA: クリックまたは Enter キーでフォームの送信（submit イベント）を実行する追加ボタンです。 -->
           <button type="submit" class="add-btn">追加</button>
         </div>
 
+        <!-- EN: Secondary row for optional due date and priority selection. -->
+        <!-- JA: 期限日と優先度を設定するサブ入力行です。 -->
         <div class="form-meta-row">
           <div class="field-group">
+            <!-- EN: "for" links this label to the input with matching "id", making it easier to focus and test. -->
+            <!-- JA: for 属性と input の id を一致させることで、ラベルクリックでのフォーカス移動やテストがしやすくなります。 -->
             <label for="todo-due-date" class="field-label">期限日</label>
+            <!-- EN: Native date picker returning values in YYYY-MM-DD format. -->
+            <!-- JA: カレンダーから日付を選べる入力欄。値は YYYY-MM-DD 形式で取得できます。 -->
             <input
               id="todo-due-date"
               class="meta-input"
@@ -41,6 +73,8 @@
 
           <div class="field-group">
             <label for="todo-priority" class="field-label">優先度</label>
+            <!-- EN: Dropdown menu for priority ("medium" is pre-selected by default). -->
+            <!-- JA: 優先度を選ぶプルダウンメニュー。selected により初期値は「中」になります。 -->
             <select id="todo-priority" class="meta-input">
               <option value="high">高</option>
               <option value="medium" selected>中</option>
@@ -50,6 +84,8 @@
         </div>
       </form>
 
+      <!-- EN: Real-time keyword search bar; type="search" adds a clear (x) button in supported browsers. -->
+      <!-- JA: リアルタイム検索欄。type="search" にすると対応ブラウザでクリア（×）ボタンが表示されます。 -->
       <div class="search-bar">
         <label for="todo-search" class="visually-hidden">キーワード検索</label>
         <input
@@ -61,21 +97,35 @@
         >
       </div>
 
+      <!-- EN: Toolbar containing status filter buttons and live task counter. -->
+      <!-- JA: ステータス切り替えボタンとタスク件数を表示するツールバーです。 -->
       <div class="toolbar">
+        <!-- EN: role="group" groups related filter buttons; data-filter stores the filter key for JS. -->
+        <!-- JA: role="group" でボタン群をまとめ、data-filter 属性に JS が読み取るフィルター種別を保持します。 -->
         <div class="filters" role="group" aria-label="タスクのフィルター">
+          <!-- EN: aria-pressed indicates the currently active toggle button for accessibility. -->
+          <!-- JA: aria-pressed="true/false" で、現在どのフィルターボタンが選択中かを支援技術に伝えます。 -->
           <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">すべて</button>
           <button type="button" class="filter-btn" data-filter="active" aria-pressed="false">未完了</button>
           <button type="button" class="filter-btn" data-filter="completed" aria-pressed="false">完了</button>
         </div>
+        <!-- EN: aria-live="polite" announces count updates smoothly when tasks change. -->
+        <!-- JA: aria-live="polite" により、タスク件数の変化を画面操作を邪魔せず音声読み上げに通知します。 -->
         <span id="task-count" class="task-count" aria-live="polite"></span>
       </div>
 
+      <!-- EN: Unordered list dynamically populated with <li> task items by app.js. -->
+      <!-- JA: app.js がタスク（<li> 要素）を動的に追加・描画するための空のリスト要素です。 -->
       <ul id="todo-list" class="todo-list" aria-label="タスク一覧"></ul>
 
+      <!-- EN: Empty state message container; "hidden" hides it until JS reveals it when 0 tasks match. -->
+      <!-- JA: 表示できるタスクが 0 件のときに表示する案内枠。初期状態は hidden 属性で隠しています。 -->
       <div id="empty-state" class="empty-state" hidden>
         <p id="empty-message"></p>
       </div>
 
+      <!-- EN: Footer with bulk delete button, shown only when at least one task is completed. -->
+      <!-- JA: 完了済みタスクが 1 件以上あるときだけ表示するフッター領域です。 -->
       <footer id="todo-footer" class="todo-footer" hidden>
         <button type="button" id="clear-completed-btn" class="clear-btn">
           完了済みを削除
@@ -84,6 +134,8 @@
     </section>
   </main>
 
+  <!-- EN: Load JavaScript at the end of <body> so HTML elements already exist when the script runs. -->
+  <!-- JA: HTML 要素がすべて読み込まれたあとにスクリプトを実行するため、</body> の直前で読み込みます。 -->
   <script src="app.js"></script>
 </body>
 </html>

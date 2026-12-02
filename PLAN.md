@@ -49,5 +49,5 @@
 - [x] `.github/workflows/e2e.yml` の作成（`ubuntu-latest`、`push` / `pull_request` トリガー、失敗時 `playwright-report` アップロード）
 - [x] `SPEC.md` と `PLAN.md` への CI/CD 仕様の追記
 - [x] ローカル環境での `npm test` 実行および `playwright-report/` 生成確認
-- [ ] CI 設定を `main` へプッシュし、GitHub Actions 上での自動実行成功を確認
+- [x] CI 設定を `main` へプッシュし、GitHub Actions 上での自動実行成功を確認
 

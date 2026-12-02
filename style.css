@@ -1,3 +1,8 @@
+/*
+ * EN: CSS custom properties (variables) defined on :root so colors, shadows, and corner radius
+ *     can be reused consistently across the entire stylesheet.
+ * JA: :root に CSS 変数（カスタムプロパティ）を定義し、色・影・角丸のサイズをサイト全体で統一して再利用します。
+ */
 :root {
   --bg: #f4f6f9;
   --surface: #ffffff;
@@ -24,12 +29,20 @@
   --radius: 14px;
 }
 
+/*
+ * EN: Use border-box sizing on all elements so padding and border are included inside width/height.
+ * JA: すべての要素に border-box を適用し、padding や border を含めて幅・高さを計算しやすくします。
+ */
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
 
+/*
+ * EN: Base page layout, system font stack (with Japanese fonts), and subtle top gradient background.
+ * JA: ページ全体の基本設定（余白リセット、日本語対応システムフォント、上部の淡いグラデーション背景）。
+ */
 body {
   margin: 0;
   min-height: 100vh;
@@ -41,6 +54,10 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/*
+ * EN: Standard accessibility helper that hides content visually while keeping it readable by screen readers.
+ * JA: 画面上からは見えなくしつつ、スクリーンリーダーには読み上げさせるためのアクセシビリティ用クラスです。
+ */
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -53,6 +70,10 @@ body {
   border: 0;
 }
 
+/*
+ * EN: Center the app container horizontally with a comfortable max-width for desktop reading.
+ * JA: アプリ全体を中央寄せにし、PC 画面で広がりすぎない最大幅（620px）に制限します。
+ */
 .app {
   width: 100%;
   max-width: 620px;
@@ -79,6 +100,10 @@ body {
   color: var(--text-muted);
 }
 
+/*
+ * EN: Card container with rounded corners, subtle border, and drop shadow; overflow:hidden clips inner edges.
+ * JA: 角丸・枠線・影を持つカード枠。overflow: hidden により子要素が角丸からはみ出さないようにします。
+ */
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -87,6 +112,10 @@ body {
   overflow: hidden;
 }
 
+/*
+ * EN: Vertical Flexbox container for the main task input row and metadata row (due date + priority).
+ * JA: タスク名入力行と期限日・優先度の行を縦に並べる Flexbox レイアウトです。
+ */
 .todo-form {
   display: flex;
   flex-direction: column;
@@ -101,6 +130,10 @@ body {
   gap: 10px;
 }
 
+/*
+ * EN: Allow metadata fields to wrap onto the next line if horizontal space is tight.
+ * JA: flex-wrap: wrap により、横幅が狭い場合に項目を自動で折り返します。
+ */
 .form-meta-row {
   display: flex;
   flex-wrap: wrap;
@@ -121,6 +154,10 @@ body {
   white-space: nowrap;
 }
 
+/*
+ * EN: flex: 1 makes the text input fill remaining space; min-width: 0 prevents Flex overflow on small screens.
+ * JA: flex: 1 で入力欄を横いっぱいに広げ、min-width: 0 で狭い画面でのレイアウト崩れを防ぎます。
+ */
 .todo-input {
   flex: 1;
   min-width: 0;
@@ -166,6 +203,10 @@ body {
   transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
 }
 
+/*
+ * EN: Highlight focused input fields with a primary border and soft outer glow ring.
+ * JA: 入力欄にフォーカスが当たったとき、青い枠線と淡い光のリングで現在位置をわかりやすく表示します。
+ */
 .todo-input:focus,
 .meta-input:focus,
 .search-input:focus {
@@ -175,6 +216,10 @@ body {
   box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
 }
 
+/*
+ * EN: Primary submit button with hover color shift and subtle press scale animation.
+ * JA: メインの追加ボタン。ホバー時の色変化とクリック時のわずかな押し込みアニメーションを設定しています。
+ */
 .add-btn {
   height: 44px;
   padding: 0 20px;
@@ -198,6 +243,10 @@ body {
   transform: scale(0.98);
 }
 
+/*
+ * EN: :focus-visible shows a keyboard focus outline only for keyboard navigation (not mouse clicks).
+ * JA: :focus-visible により、キーボード（Tab キー等）で操作したときだけフォーカス枠をはっきり表示します。
+ */
 .add-btn:focus-visible,
 .filter-btn:focus-visible,
 .clear-btn:focus-visible,
@@ -207,6 +256,10 @@ body {
   outline-offset: 2px;
 }
 
+/*
+ * EN: Toolbar aligns filter tabs on the left and task count on the right, wrapping if needed.
+ * JA: 左側にフィルターボタン群、右側に件数表示を並べるツールバーです。
+ */
 .toolbar {
   display: flex;
   align-items: center;
@@ -218,6 +271,10 @@ body {
   flex-wrap: wrap;
 }
 
+/*
+ * EN: Segmented pill control container for filter buttons.
+ * JA: フィルターボタンをタブ状にまとめるセグメントコントロール風の背景枠です。
+ */
 .filters {
   display: inline-flex;
   gap: 4px;
@@ -243,6 +300,10 @@ body {
   color: var(--text);
 }
 
+/*
+ * EN: Active filter button stands out with a white surface card and slight elevation.
+ * JA: 選択中のフィルターボタンは白背景と軽い影で現在地を強調します。
+ */
 .filter-btn.is-active {
   color: var(--primary);
   background: var(--surface);
@@ -255,12 +316,20 @@ body {
   color: var(--text-muted);
 }
 
+/*
+ * EN: Remove default bullet points and spacing from the <ul> task list.
+ * JA: <ul> 要素の標準の黒丸（リストマーカー）と余白をリセットします。
+ */
 .todo-list {
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
+/*
+ * EN: Each task row arranges [checkbox] [content(title + badges)] [delete button] horizontally.
+ * JA: 各タスク行は「チェックボックス」「本文＋メタ情報」「削除ボタン」を横並びに配置します。
+ */
 .todo-item {
   display: flex;
   align-items: flex-start;
@@ -278,6 +347,10 @@ body {
   background: var(--surface-subtle);
 }
 
+/*
+ * EN: Custom-styled checkbox using appearance: none so it looks consistent across OS/browsers.
+ * JA: appearance: none でブラウザ標準の見た目を解除し、どの環境でも同じデザインのチェックボックスを描画します。
+ */
 .todo-checkbox {
   appearance: none;
   -webkit-appearance: none;
@@ -303,6 +376,10 @@ body {
   border-color: var(--success);
 }
 
+/*
+ * EN: Draw a white checkmark inside the checked box by rotating two borders 45 degrees.
+ * JA: チェック時には ::after 疑似要素の右下ボーダーを 45 度回転させて白いチェックマークを描画します。
+ */
 .todo-checkbox:checked::after {
   content: "";
   width: 6px;
@@ -320,6 +397,10 @@ body {
   gap: 6px;
 }
 
+/*
+ * EN: word-break: break-word ensures very long task titles wrap cleanly instead of overflowing.
+ * JA: word-break: break-word により、空白のない長い文字列でも枠からはみ出さず折り返します。
+ */
 .todo-label {
   word-break: break-word;
   cursor: pointer;
@@ -327,6 +408,10 @@ body {
   transition: color 0.15s ease;
 }
 
+/*
+ * EN: Strike through and dim completed task text.
+ * JA: 完了したタスクのテキストに取り消し線を引き、文字色を薄くします。
+ */
 .todo-item.is-completed .todo-label {
   color: var(--text-muted);
   text-decoration: line-through;
@@ -339,6 +424,10 @@ body {
   gap: 8px;
 }
 
+/*
+ * EN: Pill-shaped priority badge with color variants for high, medium, and low.
+ * JA: 高・中・低の優先度を表す丸みのあるバッジ。色と枠線で視覚的に区別します。
+ */
 .priority-badge {
   display: inline-flex;
   align-items: center;
@@ -368,6 +457,10 @@ body {
   border-color: var(--priority-low-border);
 }
 
+/*
+ * EN: Due date tag; turns red (.is-overdue) when an active task is past its due date.
+ * JA: 期限日の表示タグ。未完了かつ期限切れの場合は .is-overdue クラスで赤く強調されます。
+ */
 .due-date {
   display: inline-flex;
   align-items: center;
@@ -448,6 +541,12 @@ body {
   border-color: #fecaca;
 }
 
+/*
+ * EN: Responsive rules applied only on narrow screens (width <= 480px, e.g., smartphones).
+ *     Converts metadata inputs into a 2-column grid and expands filter tabs to full width.
+ * JA: 画面幅 480px 以下（スマホなど）向けのレスポンシブ調整。
+ *     期限日・優先度を 2 列グリッドにし、フィルターボタンを横幅いっぱいに 3 等分します。
+ */
 @media (max-width: 480px) {
   .app {
     padding: 24px 12px 48px;
